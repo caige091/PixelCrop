@@ -1,0 +1,22 @@
+pluginManagement {
+    repositories {
+        if (file(".gradle/offline-maven").isDirectory()) {
+            maven { url = uri(".gradle/offline-maven") }
+        }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        if (file(".gradle/offline-maven").isDirectory()) {
+            maven { url = uri(".gradle/offline-maven") }
+        }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "PixelCrop"
+include ':app'

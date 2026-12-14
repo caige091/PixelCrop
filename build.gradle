@@ -1,0 +1,19 @@
+buildscript {
+    if (file(".gradle/offline-maven").isDirectory()) {
+        configurations.classpath.resolutionStrategy.force(
+            'org.jetbrains.kotlin:kotlin-stdlib:2.0.21',
+            'org.jetbrains.kotlin:kotlin-reflect:2.0.21'
+        )
+    }
+}
+
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
+
+// Keep Gradle's worker argument files in the local Windows code page.
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
